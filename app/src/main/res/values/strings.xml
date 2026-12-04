@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">ConnectX Messenger</string>
+    <string name="permission_rationale_title">Permission Required</string>
+    <string name="permission_rationale_nearby">ConnectX needs Nearby Devices and Bluetooth permissions to discover and connect to nearby phones without internet.</string>
+    <string name="permission_rationale_camera">ConnectX needs Camera access to take photos and videos for chats.</string>
+    <string name="permission_rationale_mic">ConnectX needs Microphone access to record voice messages.</string>
+    <string name="permission_rationale_notifications">ConnectX uses Notifications to alert you about new messages and nearby connection requests.</string>
+    <string name="action_open_settings">Open Settings</string>
+    <string name="action_dismiss">Not Now</string>
+</resources>

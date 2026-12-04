@@ -1,0 +1,6 @@
+{
+  "name": "ConnectX Messenger",
+  "description": "Dual-mode online and offline nearby messenger for Android featuring Firebase cloud messaging and Google Nearby Connections P2P mesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

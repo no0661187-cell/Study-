@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ConnectX Messenger</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER -->
+    <header class="topbar" id="mainTopbar">
+      <div class="brand">
+        <img src="connectx_logo.jpg" alt="ConnectX" class="brand-logo" />
+        <div class="brand-meta">
+          <div class="brand-row">
+            <h1 class="brand-title">ConnectX</h1>
+            <span id="unreadTotalBadge" class="unread-header-pill hidden">0</span>
+          </div>
+          <span id="statusBadge" class="status-pill status-online">Online</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle Dark/Light Theme" title="Toggle Theme">
+          <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button id="langToggleBtn" class="chip-btn" type="button">EN / বাংলা</button>
+        <button id="notifQuickBtn" class="icon-btn" type="button" aria-label="Notifications" title="Notifications">
+          <span class="bell-dot"></span>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="content" id="mainContent">
+      <!-- HOME TAB -->
+      <section id="tab-home" class="tab-panel active" aria-label="Home">
+        <!-- User Profile Banner -->
+        <div class="profile-banner card-animate" id="homeProfileBanner">
+          <div class="profile-banner-left">
+            <div class="avatar avatar-lg" id="homeMeAvatar">TI<span class="online-dot online"></span></div>
+            <div>
+              <div class="banner-name" id="homeMeName">Tariqul Islam</div>
+              <div class="banner-sub" id="homeMeSub">@tariqul_cx • CX-4821-BD</div>
+            </div>
+          </div>
+          <div class="banner-badges">
+            <button id="homeProfileBtn" class="mini-pill neon-green" type="button" data-i18n="nearbyReadyChip">Nearby P2P</button>
+          </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="homeSearchInput" class="search-input" type="search" placeholder="Search friends, chats, or ConnectX ID..." data-i18n-placeholder="searchPlaceholder" />
+        </div>
+
+        <!-- Active Friends Strip -->
+        <div class="section-card compact-card card-animate">
+          <div class="section-header">
+            <h2 data-i18n="activeNowTitle">Active Now</h2>
+            <span id="activeCountLabel" class="section-hint">5 online</span>
+          </div>
+          <div id="activeFriendsStrip" class="stories-strip"></div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-grid">
+          <button id="quickNewGroupBtn" class="quick-tile" type="button">
+            <span class="quick-title" data-i18n="newGroupBtn">+ Groups</span>
+            <span class="quick-sub" data-i18n="newGroupSub">Online &amp; mesh chat</span>
+          </button>
+          <button id="quickNearbyBtn" class="quick-tile quick-tile-blue" type="button">
+            <span class="quick-title" data-i18n="scanNearbyBtn">Nearby Radar</span>
+            <span class="quick-sub" data-i18n="scanNearbySub">Offline P2P_CLUSTER</span>
+          </button>
+        </div>
+
+        <!-- Recent Conversations -->
+        <div class="section-card card-animate">
+          <div class="section-header">
+            <h2 data-i18n="recentChatsTitle">Recent Conversations</h2>
+            <button id="seeAllChatsBtn" class="link-btn" type="button" data-i18n="seeAll">See all</button>
+          </div>
+          <div id="homeConversationList" class="chat-list"></div>
+        </div>
+      </section>
+
+      <!-- CHATS TAB (includes Groups management) -->
+      <section id="tab-chats" class="tab-panel" aria-label="Chats">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="chatsSearchInput" class="search-input" type="search" placeholder="Filter conversations or groups..." data-i18n-placeholder="filterChatsPlaceholder" />
+        </div>
+
+        <div class="filter-row">
+          <button class="filter-chip active" data-chat-filter="all" type="button" data-i18n="filterAll">All</button>
+          <button class="filter-chip" data-chat-filter="unread" type="button" data-i18n="filterUnread">Unread</button>
+          <button class="filter-chip" data-chat-filter="groups" type="button" data-i18n="filterGroups">Groups</button>
+          <button class="filter-chip" data-chat-filter="online" type="button" data-i18n="filterOnline">Online</button>
+          <button id="chatsCreateGroupBtn" class="filter-chip chip-accent" type="button" data-i18n="newGroupShort">+ Create Group</button>
+        </div>
+
+        <!-- Create Group Panel -->
+        <div id="createGroupPanel" class="section-card hidden">
+          <div class="section-header">
+            <h2 data-i18n="createGroupTitle">Create Group Chat</h2>
+            <button id="closeGroupPanelBtn" class="link-btn" type="button" data-i18n="cancel">Cancel</button>
+          </div>
+          <div class="form-stack">
+            <input id="newGroupNameInput" class="field-input" type="text" placeholder="Group name (e.g. Dhaka Dev Mesh)" />
+            <div class="member-picker" id="groupMemberPicker"></div>
+            <button id="submitNewGroupBtn" class="primary-btn" type="button" data-i18n="createGroupSubmit">Create Group</button>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header">
+            <h2 data-i18n="allConversationsTitle">Messages &amp; Groups</h2>
+            <span id="chatsCountLabel" class="section-hint">0</span>
+          </div>
+          <div id="chatsConversationList" class="chat-list"></div>
+        </div>
+      </section>
+
+      <!-- NEARBY TAB -->
+      <section id="tab-nearby" class="tab-panel" aria-label="Nearby">
+        <div class="hero-card">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow" data-i18n="nearbyEyebrow">GOOGLE NEARBY CONNECTIONS • P2P_CLUSTER</p>
+              <h2 class="hero-title" data-i18n="nearbyTitle">Offline Nearby Radar</h2>
+            </div>
+            <span id="nearbyEnginePill" class="mini-pill neon-blue">Idle</span>
+          </div>
+          <p class="hero-sub" data-i18n="nearbySub">
+            Discover and exchange messages directly with nearby Android phones running ConnectX without internet.
+          </p>
+          <div class="btn-row">
+            <button id="btnStartScan" class="primary-btn" type="button" data-i18n="startScan">Start Scan</button>
+            <button id="btnStopScan" class="secondary-btn" type="button" data-i18n="stopScan">Stop Scan</button>
+            <button id="btnToggleAdvertise" class="secondary-btn" type="button" data-i18n="advertiseBtn">Advertise</button>
+          </div>
+          <div id="nearbyErrorBanner" class="inline-alert hidden"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header">
+            <h2 data-i18n="discoveredPeersTitle">Nearby Devices</h2>
+            <span id="nearbyPeerCount" class="section-hint">0 found</span>
+          </div>
+          <div id="nearbyPeersList" class="peer-list"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header">
+            <h2 data-i18n="nearbyMeshTitle">Offline Group Broadcast</h2>
+            <span id="nearbyConnectedCount" class="section-hint">0 connected</span>
+          </div>
+          <div id="nearbyMessagesLog" class="mesh-log"></div>
+          <div class="compose-row">
+            <input id="nearbyBroadcastInput" class="field-input" type="text" placeholder="Broadcast to connected nearby devices..." />
+            <button id="nearbyBroadcastSendBtn" class="primary-btn compact-btn" type="button" data-i18n="sendBtn">Send</button>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header">
+            <h2 data-i18n="nearbyHwTitle">Hardware &amp; Permissions</h2>
+            <button id="btnRequestNearbyPerm" class="link-btn" type="button" data-i18n="grantBtn">Grant Access</button>
+          </div>
+          <div id="nearbyCapabilitiesList" class="kv-list"></div>
+        </div>
+      </section>
+
+      <!-- FRIENDS TAB -->
+      <section id="tab-friends" class="tab-panel" aria-label="Friends">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="friendsSearchInput" class="search-input" type="search" placeholder="Search by username or ConnectX ID..." />
+        </div>
+
+        <div class="section-card">
+          <div class="section-header">
+            <h2 data-i18n="addFriendTitle">Add Friend by ConnectX ID</h2>
+          </div>
+          <div class="form-grid-2">
+            <input id="addFriendNameInput" class="field-input" type="text" placeholder="Full Name" />
+            <input id="addFriendUserInput" class="field-input" type="text" placeholder="@username" />
+          </div>
+          <div class="compose-row" style="margin-top:8px;">
+            <input id="addFriendIdInput" class="field-input" type="text" placeholder="ConnectX ID (e.g. CX-2048-BD)" />
+            <button id="addFriendSubmitBtn" class="primary-btn compact-btn" type="button" data-i18n="addBtn">Add</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <button class="filter-chip active" data-friend-filter="friend" type="button" data-i18n="friendsTabAll">Friends</button>
+          <button class="filter-chip" data-friend-filter="pending_incoming" type="button" data-i18n="friendsTabRequests">Requests</button>
+          <button class="filter-chip" data-friend-filter="blocked" type="button" data-i18n="friendsTabBlocked">Blocked</button>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header">
+            <h2 data-i18n="friendsDirectoryTitle">Contacts Directory</h2>
+            <span id="friendsCountLabel" class="section-hint">0</span>
+          </div>
+          <div id="friendsList" class="chat-list"></div>
+        </div>
+      </section>
+
+      <!-- PROFILE TAB -->
+      <section id="tab-profile" class="tab-panel" aria-label="Profile">
+        <div class="hero-card profile-hero">
+          <div class="profile-hero-top">
+            <div class="avatar avatar-xl" id="profileAvatar">TI<span class="online-dot online"></span></div>
+            <div>
+              <h2 class="hero-title" id="profileDisplayName">Tariqul Islam</h2>
+              <div class="banner-sub" id="profileUsernameLine">@tariqul_cx • CX-4821-BD</div>
+              <p class="hero-sub" id="profileBioLine">Building resilient online &amp; offline networks on ConnectX.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header">
+            <h2 data-i18n="appearanceTitle">Appearance &amp; Language</h2>
+          </div>
+          <div class="btn-row" style="margin-top:0;">
+            <button id="profileThemeBtn" class="secondary-btn" type="button" data-i18n="switchThemeBtn">Switch Dark / Light</button>
+            <button id="profileLangBtn" class="secondary-btn" type="button" data-i18n="switchLangBtn">EN / বাংলা</button>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header">
+            <h2 data-i18n="editProfileTitle">Edit Profile</h2>
+          </div>
+          <div class="form-stack">
+            <label class="field-label" data-i18n="displayNameLabel">Display Name</label>
+            <input id="editDisplayName" class="field-input" type="text" />
+            <label class="field-label" data-i18n="usernameLabel">Username</label>
+            <input id="editUsername" class="field-input" type="text" />
+            <label class="field-label" data-i18n="bioLabel">Bio</label>
+            <input id="editBio" class="field-input" type="text" />
+            <label class="field-label" data-i18n="statusLabel">Status</label>
+            <input id="editStatus" class="field-input" type="text" />
+            <button id="saveProfileBtn" class="primary-btn" type="button" data-i18n="saveProfileBtn">Save Profile</button>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header">
+            <h2 data-i18n="permissionsTitle">Permissions &amp; Native Bridge</h2>
+          </div>
+          <div class="perm-list">
+            <div class="perm-row">
+              <div>
+                <div class="perm-name" data-i18n="permNearby">Nearby Devices &amp; Bluetooth</div>
+                <div id="permNearbyState" class="perm-status">--</div>
+              </div>
+              <button class="action-btn" data-perm="NEARBY" type="button" data-i18n="grantBtn">Request</button>
+            </div>
+            <div class="perm-row">
+              <div>
+                <div class="perm-name" data-i18n="permCamera">Camera</div>
+                <div id="permCameraState" class="perm-status">--</div>
+              </div>
+              <button class="action-btn" data-perm="CAMERA" type="button" data-i18n="grantBtn">Request</button>
+            </div>
+            <div class="perm-row">
+              <div>
+                <div class="perm-name" data-i18n="permMic">Microphone</div>
+                <div id="permMicState" class="perm-status">--</div>
+              </div>
+              <button class="action-btn" data-perm="MICROPHONE" type="button" data-i18n="grantBtn">Request</button>
+            </div>
+            <div class="perm-row">
+              <div>
+                <div class="perm-name" data-i18n="permNotif">Notifications</div>
+                <div id="permNotifState" class="perm-status">--</div>
+              </div>
+              <button class="action-btn" data-perm="NOTIFICATIONS" type="button" data-i18n="grantBtn">Request</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header">
+            <h2 data-i18n="deviceSpecTitle">Device &amp; App Info</h2>
+          </div>
+          <div id="deviceSpecsList" class="kv-list"></div>
+        </div>
+      </section>
+
+      <!-- CONVERSATION THREAD VIEW -->
+      <section id="chat-room-view" class="tab-panel" aria-label="Chat Room">
+        <div class="chat-room-header">
+          <button id="chatBackBtn" class="icon-btn" type="button" aria-label="Back">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+            </svg>
+          </button>
+          <div class="avatar" id="roomAvatar">AR<span class="online-dot online" id="roomOnlineDot"></span></div>
+          <div class="room-meta">
+            <div class="room-title" id="roomTitle">Ayan Rahman</div>
+            <div class="room-sub" id="roomSub">Active now</div>
+          </div>
+        </div>
+
+        <div id="chatMessagesContainer" class="messages-container"></div>
+
+        <div id="replyPreviewBar" class="reply-bar hidden">
+          <div class="reply-bar-text" id="replyBarText"></div>
+          <button id="cancelReplyBtn" class="link-btn" type="button">✕</button>
+        </div>
+
+        <div class="emoji-strip" id="emojiStrip">
+          <button class="emoji-btn" type="button">👍</button>
+          <button class="emoji-btn" type="button">❤️</button>
+          <button class="emoji-btn" type="button">😂</button>
+          <button class="emoji-btn" type="button">🔥</button>
+          <button class="emoji-btn" type="button">👋</button>
+          <button class="emoji-btn" type="button">🇧🇩</button>
+        </div>
+
+        <div class="chat-composer">
+          <button id="chatPhotoBtn" class="icon-btn" type="button" title="Attach Image/Video" aria-label="Attach Media">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+            </svg>
+          </button>
+          <button id="chatDocBtn" class="icon-btn" type="button" title="Attach File" aria-label="Attach Document">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+            </svg>
+          </button>
+          <button id="chatMicBtn" class="icon-btn" type="button" title="Voice Permission" aria-label="Microphone">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/>
+            </svg>
+          </button>
+          <input id="chatMessageInput" class="field-input composer-input" type="text" placeholder="Type a message..." data-i18n-placeholder="messagePlaceholder" />
+          <button id="chatSendBtn" class="primary-btn compact-btn" type="button" data-i18n="sendBtn">Send</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- FIXED BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Primary Navigation">
+      <button class="nav-item active" data-tab="home" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        </svg>
+        <span data-i18n="navHome">Home</span>
+      </button>
+      <button class="nav-item" data-tab="chats" type="button">
+        <div class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span id="navChatsBadge" class="nav-badge hidden">0</span>
+        </div>
+        <span data-i18n="navChats">Chats</span>
+      </button>
+      <button class="nav-item" data-tab="nearby" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/>
+        </svg>
+        <span data-i18n="navNearby">Nearby</span>
+      </button>
+      <button class="nav-item" data-tab="friends" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span data-i18n="navFriends">Friends</span>
+      </button>
+      <button class="nav-item" data-tab="profile" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span data-i18n="navProfile">Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
